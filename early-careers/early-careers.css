@@ -1,0 +1,1818 @@
+/* =========================================================
+   ADITYA BIRLA CHEMICALS — EARLY CAREERS
+   Design direction: Inclusion page visual language
+   Colour palette: Teal, Orange, Charcoal, White and Soft Grey
+   ========================================================= */
+
+/* =========================
+   ROOT & DESIGN SYSTEM
+========================= */
+
+.early-careers-page {
+  --ec-green: #049d90;
+  --ec-green-dark: #037f75;
+  --ec-green-deep: #02665f;
+  --ec-green-light: #55c8bd;
+  --ec-green-soft: #e8f5f3;
+  --ec-green-faint: rgba(4, 157, 144, 0.08);
+
+  --ec-orange: #ff8a2b;
+
+  --ec-black: #171719;
+  --ec-dark: #202023;
+  --ec-dark-soft: #29292d;
+
+  --ec-white: #ffffff;
+  --ec-paper: #f5f5f4;
+  --ec-off-white: #fafafa;
+  --ec-soft-grey: #eeeeed;
+
+  --ec-text: #292929;
+  --ec-text-soft: #555555;
+  --ec-muted: #686868;
+
+  --ec-border: #e5e5e5;
+  --ec-dark-border: rgba(255, 255, 255, 0.14);
+
+  width: 100%;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--ec-white);
+  color: var(--ec-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.early-careers-page *,
+.early-careers-page *::before,
+.early-careers-page *::after {
+  box-sizing: border-box;
+}
+
+.early-careers-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.early-careers-page a,
+.early-careers-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.early-careers-page a {
+  color: inherit;
+}
+
+.early-careers-page a:focus-visible,
+.early-careers-page button:focus-visible,
+.early-careers-page video:focus-visible,
+.early-careers-page .early-careers-video-track:focus-visible {
+  outline: 3px solid var(--ec-green);
+  outline-offset: 4px;
+}
+
+.early-careers-page h1,
+.early-careers-page h2,
+.early-careers-page h3,
+.early-careers-page p {
+  overflow-wrap: anywhere;
+}
+
+.early-careers-page h1,
+.early-careers-page h2,
+.early-careers-page h3 {
+  font-family: inherit;
+  text-wrap: balance;
+}
+
+.early-careers-page p {
+  text-wrap: pretty;
+}
+
+.early-careers-container {
+  width: min(1240px, calc(100% - 100px));
+  margin-inline: auto;
+}
+
+.early-careers-section {
+  position: relative;
+  padding: 96px 0;
+  scroll-margin-top: 90px;
+}
+
+.early-careers-page h2 {
+  margin: 0;
+  color: var(--ec-black);
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -1.6px;
+  line-height: 1.15;
+}
+
+.early-careers-page h2 span {
+  display: block;
+  color: var(--ec-green);
+}
+
+.early-careers-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  color: var(--ec-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.early-careers-eyebrow::before {
+  display: inline-block;
+  width: 27px;
+  height: 2px;
+  flex: 0 0 27px;
+  background: var(--ec-green);
+  content: "";
+}
+
+.early-careers-small-label {
+  margin: 0 0 14px;
+  color: var(--ec-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.early-careers-hero {
+  position: relative;
+  display: flex;
+  min-height: 610px;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--ec-dark);
+  background-image: url("../assets/images/early-careers/early-hero.jpg");
+  background-position: center;
+  background-size: cover;
+  color: var(--ec-white);
+}
+
+.early-careers-hero::before,
+.early-careers-hero::after {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgba(85, 200, 189, 0.13);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.early-careers-hero::before {
+  top: -250px;
+  right: -120px;
+  width: 650px;
+  height: 650px;
+}
+
+.early-careers-hero::after {
+  top: -175px;
+  right: -45px;
+  width: 500px;
+  height: 500px;
+}
+
+.early-careers-hero-overlay {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(23, 23, 25, 0.96) 0%,
+      rgba(23, 23, 25, 0.86) 42%,
+      rgba(23, 23, 25, 0.38) 100%
+    ),
+    linear-gradient(0deg, rgba(23, 23, 25, 0.42), transparent 58%);
+}
+
+.early-careers-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100% - 100px));
+  margin-inline: auto;
+  padding: 105px 0 115px;
+  animation: ecHeroEnter 850ms ease both;
+}
+
+.early-careers-hero .early-careers-eyebrow,
+.early-careers-final-cta .early-careers-eyebrow {
+  color: var(--ec-green-light);
+}
+
+.early-careers-hero .early-careers-eyebrow::before,
+.early-careers-final-cta .early-careers-eyebrow::before {
+  background: var(--ec-green);
+}
+
+.early-careers-hero h1 {
+  max-width: 780px;
+  margin: 0;
+  color: var(--ec-white);
+  font-size: clamp(54px, 7.2vw, 88px);
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1.02;
+}
+
+.early-careers-hero h1 span {
+  position: relative;
+  display: block;
+  color: var(--ec-green-light);
+}
+
+.early-careers-hero h1 span::after {
+  display: block;
+  width: 75px;
+  height: 4px;
+  margin-top: 22px;
+  border-radius: 4px;
+  background: var(--ec-green);
+  content: "";
+}
+
+.early-careers-hero-description {
+  max-width: 590px;
+  margin: 27px 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.early-careers-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* Hero bottom labels */
+
+.early-careers-hero-meta {
+  position: absolute;
+  z-index: 3;
+  right: 5%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.7px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.early-careers-meta-line {
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.48);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.early-careers-primary-button,
+.early-careers-secondary-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px 27px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.early-careers-primary-button {
+  background: var(--ec-green);
+  color: var(--ec-white);
+}
+
+.early-careers-primary-button:hover {
+  transform: translateY(-3px);
+  background: var(--ec-orange);
+  color: var(--ec-white);
+  box-shadow: 0 10px 25px rgba(255, 138, 43, 0.22);
+}
+
+.early-careers-secondary-button {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ec-white);
+}
+
+.early-careers-secondary-button:hover {
+  transform: translateY(-3px);
+  border-color: var(--ec-orange);
+  background: var(--ec-orange);
+  color: var(--ec-white);
+  box-shadow: 0 10px 25px rgba(255, 138, 43, 0.22);
+}
+
+.early-careers-primary-button span,
+.early-careers-secondary-button span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* =========================
+   PROGRAMME OVERVIEW
+========================= */
+
+.early-careers-journey-section {
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(4, 157, 144, 0.055),
+      transparent 27%
+    ),
+    var(--ec-paper);
+}
+
+.early-careers-journey-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.early-careers-journey-heading {
+  position: sticky;
+  top: 110px;
+}
+
+.early-careers-journey-copy p {
+  margin: 0 0 19px;
+  color: var(--ec-text-soft);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.early-careers-journey-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Programme image and information panel */
+
+.early-careers-journey-visual {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  margin-top: 68px;
+  overflow: hidden;
+  border: 1px solid rgba(4, 157, 144, 0.12);
+  border-radius: 9px;
+  background: var(--ec-white);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.07);
+}
+
+.early-careers-journey-image {
+  min-width: 0;
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--ec-soft-grey);
+}
+
+.early-careers-journey-image img {
+  transition: transform 700ms ease;
+}
+
+.early-careers-journey-visual:hover .early-careers-journey-image img {
+  transform: scale(1.045);
+}
+
+.early-careers-journey-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 42px 35px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(4, 157, 144, 0.16),
+      transparent 42%
+    ),
+    var(--ec-dark);
+  color: var(--ec-white);
+}
+
+.early-careers-journey-panel::after {
+  position: absolute;
+  right: -100px;
+  bottom: -130px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(85, 200, 189, 0.16);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.early-careers-journey-panel .early-careers-small-label {
+  position: relative;
+  z-index: 1;
+  color: var(--ec-green-light);
+}
+
+.early-careers-journey-panel h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--ec-white);
+  font-size: clamp(24px, 2.6vw, 33px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+}
+
+.early-careers-mini-points {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0;
+  margin-top: 25px;
+}
+
+.early-careers-mini-points span {
+  padding: 11px 0;
+  border-top: 1px solid var(--ec-dark-border);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.early-careers-mini-points span::before {
+  margin-right: 10px;
+  color: var(--ec-orange);
+  content: "↗";
+}
+
+/* =========================
+   SHARED SECTION HEADING
+========================= */
+
+.early-careers-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 45px;
+}
+
+.early-careers-section-heading > div {
+  min-width: 0;
+}
+
+.early-careers-section-heading > p {
+  max-width: 430px;
+  margin: 0 0 4px;
+  color: var(--ec-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================
+   LEARNING & DEVELOPMENT
+========================= */
+
+.early-careers-learning-section {
+  background: var(--ec-white);
+}
+
+.early-careers-learning-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.early-careers-learning-content > p:not(.early-careers-eyebrow) {
+  margin: 21px 0 0;
+  color: var(--ec-text-soft);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.early-careers-learning-points {
+  display: grid;
+  gap: 0;
+  margin-top: 30px;
+}
+
+.early-careers-learning-point {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 17px 0;
+  border-top: 1px solid var(--ec-border);
+  transition: padding-left 220ms ease;
+}
+
+.early-careers-learning-point:hover {
+  padding-left: 5px;
+}
+
+.early-careers-learning-point > span {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(4, 157, 144, 0.24);
+  border-radius: 50%;
+  background: var(--ec-green-soft);
+  color: var(--ec-green-dark);
+  font-size: 18px;
+  font-weight: 700;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.early-careers-learning-point:hover > span {
+  transform: translateY(-2px);
+  background: var(--ec-green);
+  color: var(--ec-white);
+}
+
+.early-careers-learning-point strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ec-text);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.early-careers-learning-point p {
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.early-careers-learning-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 540px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--ec-soft-grey);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+}
+
+.early-careers-learning-visual > img {
+  position: absolute;
+  inset: 0;
+  transition: transform 700ms ease;
+}
+
+.early-careers-learning-visual:hover > img {
+  transform: scale(1.04);
+}
+
+/* =========================
+   DIVERSITY IN SALES
+========================= */
+
+.early-careers-testimonial-section {
+  background:
+    radial-gradient(
+      circle at 5% 80%,
+      rgba(4, 157, 144, 0.045),
+      transparent 30%
+    ),
+    var(--ec-paper);
+}
+
+.early-careers-testimonial-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid var(--ec-border);
+  border-radius: 9px;
+  background: var(--ec-white);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.055);
+}
+
+.early-careers-testimonial-image {
+  position: relative;
+  min-width: 0;
+  min-height: 430px;
+  overflow: hidden;
+  background: var(--ec-soft-grey);
+}
+
+.early-careers-testimonial-image img {
+  transition: transform 700ms ease;
+}
+
+.early-careers-testimonial-feature:hover .early-careers-testimonial-image img {
+  transform: scale(1.04);
+}
+
+.early-careers-testimonial-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 52px;
+}
+
+.early-careers-testimonial-content::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--ec-green);
+  content: "";
+}
+
+.early-careers-testimonial-content .early-careers-small-label {
+  margin-bottom: 20px;
+}
+
+.early-careers-testimonial-content > p:not(.early-careers-small-label) {
+  margin: 0;
+  color: var(--ec-text-soft);
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 500;
+  line-height: 1.9;
+}
+
+/* Sales and Marketing note */
+
+.early-careers-testimonial-note {
+  position: relative;
+  margin-top: 24px;
+  padding: 22px 27px;
+  border-left: 3px solid var(--ec-green);
+  border-radius: 0 5px 5px 0;
+  background: var(--ec-green-soft);
+}
+
+.early-careers-testimonial-note p {
+  margin: 0;
+  color: var(--ec-text-soft);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.early-careers-testimonial-note strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ec-green-deep);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* =========================
+   DIVERSITY IN MARKETING
+========================= */
+
+.early-careers-marketing-section {
+  background: var(--ec-white);
+}
+
+.early-careers-marketing-feature {
+  grid-template-columns: 1fr 1fr;
+  background: var(--ec-paper);
+}
+
+/* =========================
+   COMPANY VIDEO SECTION
+========================= */
+
+.early-careers-video-section {
+  background:
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(4, 157, 144, 0.055),
+      transparent 28%
+    ),
+    var(--ec-paper);
+}
+
+.early-careers-video-section .early-careers-section-heading {
+  margin-bottom: 40px;
+}
+
+.early-careers-video-slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+}
+
+.early-careers-video-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 3);
+  grid-template-columns: none;
+  gap: 24px;
+  align-items: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 3px 22px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 3px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ec-green) #e2e6e5;
+  -webkit-overflow-scrolling: touch;
+}
+
+.early-careers-video-track::-webkit-scrollbar {
+  height: 7px;
+}
+
+.early-careers-video-track::-webkit-scrollbar-track {
+  border-radius: 20px;
+  background: #e2e6e5;
+}
+
+.early-careers-video-track::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: var(--ec-green);
+}
+
+.early-careers-video-track::-webkit-scrollbar-thumb:hover {
+  background: var(--ec-green-dark);
+}
+
+.early-careers-video-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ec-border);
+  border-radius: 8px;
+  background: var(--ec-white);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.045);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.early-careers-video-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(4, 157, 144, 0.35);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.085);
+}
+
+.early-careers-video-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--ec-black);
+}
+
+.early-careers-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ec-black);
+}
+
+.early-careers-video-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 25px 25px 27px;
+}
+
+.early-careers-video-content .early-careers-small-label {
+  margin-bottom: 10px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.early-careers-video-content h3 {
+  margin: 0 0 10px;
+  color: var(--ec-text);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+}
+
+.early-careers-video-content > p:not(.early-careers-small-label) {
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* Video navigation buttons */
+
+.early-careers-video-arrow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(4, 157, 144, 0.3);
+  border-radius: 50%;
+  background: var(--ec-white);
+  color: var(--ec-green-dark);
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.early-careers-video-arrow span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.early-careers-video-arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--ec-orange);
+  background: var(--ec-orange);
+  color: var(--ec-white);
+  box-shadow: 0 8px 20px rgba(4, 157, 144, 0.2);
+}
+
+.early-careers-video-arrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.early-careers-video-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.early-careers-video-footer {
+  margin-top: 19px;
+  text-align: center;
+}
+
+.early-careers-video-footer p {
+  display: inline-block;
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.8;
+}
+
+/* =========================
+   EARLY CAREER EXPERIENCE
+========================= */
+
+.early-careers-experience-section {
+  background: var(--ec-white);
+}
+
+.early-careers-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--ec-border);
+  border-radius: 8px;
+  background: var(--ec-white);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.035);
+}
+
+.early-careers-experience-card {
+  position: relative;
+  min-width: 0;
+  min-height: 275px;
+  padding: 30px 27px;
+  background: var(--ec-white);
+  transition: background-color 280ms ease;
+}
+
+.early-careers-experience-card + .early-careers-experience-card {
+  border-left: 1px solid var(--ec-border);
+}
+
+.early-careers-experience-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--ec-green);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms ease;
+}
+
+.early-careers-experience-card:hover {
+  background: var(--ec-green-dark);
+}
+
+.early-careers-experience-card:hover::before {
+  transform: scaleX(1);
+}
+
+.early-careers-experience-icon {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 22px 0 20px;
+  border: 1px solid rgba(4, 157, 144, 0.25);
+  border-radius: 50%;
+  background: var(--ec-green-soft);
+  color: var(--ec-green-dark);
+  font-size: 21px;
+  font-weight: 700;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.early-careers-experience-card:hover .early-careers-experience-icon {
+  transform: translateY(-3px);
+  background: var(--ec-orange);
+  color: var(--ec-white);
+}
+
+.early-careers-experience-card h3 {
+  margin: 0 0 10px;
+  color: var(--ec-text);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
+  transition: color 250ms ease;
+}
+
+.early-careers-experience-card:hover h3 {
+  color: var(--ec-white);
+}
+
+.early-careers-experience-card p {
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 12px;
+  line-height: 1.85;
+  transition: color 250ms ease;
+}
+
+.early-careers-experience-card:hover p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* =========================
+   FINAL CAREERS CTA
+========================= */
+
+.early-careers-final-cta {
+  position: relative;
+  display: flex;
+  min-height: 400px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 80px 24px;
+  background-color: var(--ec-dark);
+  background-position: center 45%;
+  background-size: cover;
+  color: var(--ec-white);
+  text-align: center;
+}
+
+.early-careers-final-cta::before,
+.early-careers-final-cta::after {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgba(85, 200, 189, 0.15);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.early-careers-final-cta::before {
+  top: -190px;
+  left: -120px;
+  width: 450px;
+  height: 450px;
+}
+
+.early-careers-final-cta::after {
+  right: -130px;
+  bottom: -260px;
+  width: 560px;
+  height: 560px;
+}
+
+.early-careers-final-overlay {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(23, 23, 25, 0.94), rgba(23, 23, 25, 0.78)),
+    linear-gradient(0deg, rgba(2, 102, 95, 0.22), transparent);
+}
+
+.early-careers-final-content {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+}
+
+.early-careers-final-content .early-careers-eyebrow {
+  justify-content: center;
+}
+
+.early-careers-final-content h2 {
+  color: var(--ec-white);
+  font-size: clamp(40px, 5.2vw, 64px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1.12;
+}
+
+.early-careers-final-content h2 span {
+  color: var(--ec-green-light);
+}
+
+.early-careers-final-content > p:not(.early-careers-eyebrow) {
+  max-width: 550px;
+  margin: 22px auto 28px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.early-careers-final-content .early-careers-primary-button {
+  min-width: 175px;
+}
+
+/* =========================
+   IMAGE FALLBACK
+========================= */
+
+.early-careers-page .image-fallback-active {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--ec-dark), #45494a);
+}
+
+.early-careers-page .image-fallback-active::after {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  color: var(--ec-white);
+  content: "ADITYA BIRLA CHEMICALS";
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+.early-careers-page img.image-load-error {
+  display: none;
+}
+
+/* =========================
+   SCROLL REVEAL
+   The page script controls
+   the is-visible class.
+========================= */
+
+.early-careers-page .early-careers-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-delay: var(--early-reveal-delay, 0ms);
+}
+
+.early-careers-page .early-careers-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes ecHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   LAPTOP / SMALL DESKTOP
+========================= */
+
+@media (max-width: 1100px) {
+  .early-careers-container {
+    width: calc(100% - 64px);
+  }
+
+  .early-careers-hero-content {
+    width: calc(100% - 64px);
+  }
+
+  .early-careers-hero-meta {
+    right: 32px;
+  }
+
+  .early-careers-section {
+    padding: 82px 0;
+  }
+
+  .early-careers-journey-grid {
+    gap: 42px;
+  }
+
+  .early-careers-learning-grid {
+    gap: 45px;
+  }
+
+  .early-careers-journey-panel {
+    padding: 35px 27px;
+  }
+
+  .early-careers-testimonial-content {
+    padding: 38px;
+  }
+
+  .early-careers-experience-card {
+    padding: 25px 20px;
+  }
+
+  .early-careers-video-slider {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 12px;
+  }
+
+  .early-careers-video-track {
+    grid-auto-columns: calc((100% - 24px) / 2);
+    gap: 24px;
+  }
+
+  .early-careers-video-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 760px) {
+  .early-careers-container {
+    width: calc(100% - 40px);
+  }
+
+  .early-careers-section {
+    padding: 70px 0;
+  }
+
+  .early-careers-page h2 {
+    font-size: clamp(34px, 7vw, 48px);
+    letter-spacing: -1.4px;
+  }
+
+  /* Hero */
+
+  .early-careers-hero {
+    min-height: 570px;
+    background-position: 60% center;
+  }
+
+  .early-careers-hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(23, 23, 25, 0.95), rgba(23, 23, 25, 0.72)),
+      linear-gradient(0deg, rgba(23, 23, 25, 0.35), transparent);
+  }
+
+  .early-careers-hero-content {
+    width: calc(100% - 40px);
+    padding: 95px 0 125px;
+  }
+
+  .early-careers-hero h1 {
+    font-size: clamp(48px, 10vw, 70px);
+    letter-spacing: -2.8px;
+  }
+
+  .early-careers-hero-description {
+    max-width: 540px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .early-careers-hero-meta {
+    right: auto;
+    bottom: 20px;
+    left: 21px;
+    justify-content: flex-start;
+    gap: 9px;
+    font-size: 8px;
+    letter-spacing: 1.35px;
+  }
+
+  .early-careers-meta-line {
+    flex-basis: 17px;
+    width: 17px;
+  }
+
+  /* Programme overview */
+
+  .early-careers-journey-grid,
+  .early-careers-learning-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .early-careers-journey-heading {
+    position: static;
+  }
+
+  .early-careers-journey-visual {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+
+  .early-careers-journey-image {
+    min-height: 320px;
+  }
+
+  .early-careers-journey-panel {
+    padding: 34px 30px;
+  }
+
+  /* Shared section headings */
+
+  .early-careers-section-heading {
+    display: block;
+    margin-bottom: 34px;
+  }
+
+  .early-careers-section-heading > p {
+    max-width: 580px;
+    margin-top: 18px;
+  }
+
+  /* Learning and development */
+
+  .early-careers-learning-visual {
+    min-height: 420px;
+  }
+
+  /* Sales and marketing */
+
+  .early-careers-testimonial-feature,
+  .early-careers-marketing-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .early-careers-testimonial-image {
+    min-height: 340px;
+  }
+
+  .early-careers-testimonial-content {
+    padding: 36px 32px;
+  }
+
+  .early-careers-marketing-feature .early-careers-testimonial-content {
+    order: 2;
+  }
+
+  .early-careers-marketing-feature .early-careers-testimonial-image {
+    order: 1;
+  }
+
+  /* Videos */
+
+  .early-careers-video-slider {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+  }
+
+  .early-careers-video-track {
+    grid-auto-columns: 100%;
+    gap: 16px;
+  }
+
+  .early-careers-video-arrow {
+    width: 35px;
+    height: 35px;
+  }
+
+  .early-careers-video-arrow span {
+    font-size: 20px;
+  }
+
+  .early-careers-video-content {
+    padding: 23px 22px;
+  }
+
+  .early-careers-video-content h3 {
+    font-size: 19px;
+  }
+
+  /* Early career experience */
+
+  .early-careers-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .early-careers-experience-card {
+    min-height: 240px;
+  }
+
+  .early-careers-experience-card + .early-careers-experience-card {
+    border-left: 0;
+  }
+
+  .early-careers-experience-card:nth-child(even) {
+    border-left: 1px solid var(--ec-border);
+  }
+
+  .early-careers-experience-card:nth-child(n + 3) {
+    border-top: 1px solid var(--ec-border);
+  }
+
+  /* Final CTA */
+
+  .early-careers-final-cta {
+    min-height: 370px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .early-careers-container {
+    width: calc(100% - 32px);
+  }
+
+  .early-careers-section {
+    padding: 60px 0;
+  }
+
+  .early-careers-eyebrow {
+    gap: 9px;
+    margin-bottom: 15px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .early-careers-eyebrow::before {
+    width: 21px;
+    flex-basis: 21px;
+  }
+
+  .early-careers-small-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .early-careers-page h2 {
+    font-size: 35px;
+    letter-spacing: -1.3px;
+    line-height: 1.13;
+  }
+
+  /* Hero */
+
+  .early-careers-hero {
+    min-height: 550px;
+    background-position: 58% center;
+  }
+
+  .early-careers-hero-content {
+    width: calc(100% - 32px);
+    padding: 80px 0 120px;
+  }
+
+  .early-careers-hero h1 {
+    font-size: clamp(43px, 11.5vw, 56px);
+    letter-spacing: -2.4px;
+    line-height: 1.04;
+  }
+
+  .early-careers-hero h1 span::after {
+    width: 58px;
+    height: 4px;
+    margin-top: 16px;
+  }
+
+  .early-careers-hero-description {
+    margin-top: 21px;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .early-careers-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .early-careers-primary-button,
+  .early-careers-secondary-button {
+    width: 100%;
+    min-height: 50px;
+    justify-content: space-between;
+    padding: 12px 17px;
+  }
+
+  .early-careers-hero-meta {
+    right: auto;
+    bottom: 20px;
+    left: 18px;
+    gap: 7px;
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+
+  .early-careers-meta-line {
+    flex-basis: 13px;
+    width: 13px;
+  }
+
+  /* Programme overview */
+
+  .early-careers-journey-image {
+    min-height: 245px;
+  }
+
+  .early-careers-journey-panel {
+    padding: 28px 22px;
+  }
+
+  .early-careers-journey-panel h3 {
+    font-size: 27px;
+  }
+
+  .early-careers-mini-points {
+    margin-top: 19px;
+  }
+
+  .early-careers-mini-points span {
+    padding: 10px 0;
+    font-size: 11px;
+  }
+
+  /* Learning and development */
+
+  .early-careers-learning-content > p:not(.early-careers-eyebrow) {
+    font-size: 13px;
+  }
+
+  .early-careers-learning-visual {
+    min-height: 330px;
+  }
+
+  .early-careers-learning-point {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .early-careers-learning-point > span {
+    width: 33px;
+    height: 33px;
+    font-size: 15px;
+  }
+
+  .early-careers-learning-point strong {
+    font-size: 13px;
+  }
+
+  .early-careers-learning-point p {
+    font-size: 11px;
+  }
+
+  /* Sales and marketing */
+
+  .early-careers-testimonial-image {
+    min-height: 260px;
+  }
+
+  .early-careers-testimonial-content {
+    padding: 29px 24px;
+  }
+
+  .early-careers-testimonial-content > p:not(.early-careers-small-label) {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .early-careers-testimonial-note {
+    margin-top: 18px;
+    padding: 18px 19px;
+  }
+
+  .early-careers-testimonial-note p {
+    font-size: 12px;
+  }
+
+  .early-careers-testimonial-note strong {
+    font-size: 13px;
+  }
+
+  /* Videos */
+
+  .early-careers-video-slider {
+    grid-template-columns: 31px minmax(0, 1fr) 31px;
+    gap: 5px;
+  }
+
+  .early-careers-video-track {
+    grid-auto-columns: 100%;
+    gap: 14px;
+    padding: 6px 2px 18px;
+  }
+
+  .early-careers-video-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .early-careers-video-arrow span {
+    font-size: 17px;
+  }
+
+  .early-careers-video-content {
+    padding: 21px 19px 23px;
+  }
+
+  .early-careers-video-content h3 {
+    font-size: 18px;
+  }
+
+  .early-careers-video-content > p:not(.early-careers-small-label) {
+    font-size: 11px;
+  }
+
+  .early-careers-video-footer {
+    margin-top: 14px;
+  }
+
+  .early-careers-video-footer p {
+    font-size: 11px;
+  }
+
+  /* Early career experience */
+
+  .early-careers-experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .early-careers-experience-card {
+    min-height: auto;
+    padding: 23px 21px;
+  }
+
+  .early-careers-experience-card:nth-child(even) {
+    border-left: 0;
+  }
+
+  .early-careers-experience-card + .early-careers-experience-card {
+    border-top: 1px solid var(--ec-border);
+  }
+
+  .early-careers-experience-icon {
+    width: 43px;
+    height: 43px;
+    margin: 14px 0 16px;
+  }
+
+  .early-careers-experience-card h3 {
+    font-size: 18px;
+  }
+
+  .early-careers-experience-card p {
+    font-size: 12px;
+  }
+
+  /* Final CTA */
+
+  .early-careers-final-cta {
+    min-height: 365px;
+    padding: 60px 20px;
+  }
+
+  .early-careers-final-content h2 {
+    font-size: 39px;
+    letter-spacing: -1.2px;
+  }
+
+  .early-careers-final-content > p:not(.early-careers-eyebrow) {
+    margin: 18px auto 23px;
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   EXTRA SMALL DEVICES
+========================= */
+
+@media (max-width: 380px) {
+  .early-careers-container {
+    width: calc(100% - 28px);
+  }
+
+  .early-careers-page h2 {
+    font-size: 32px;
+  }
+
+  .early-careers-hero {
+    min-height: 530px;
+  }
+
+  .early-careers-hero h1 {
+    font-size: 42px;
+  }
+
+  .early-careers-hero-meta {
+    gap: 6px;
+    font-size: 6.5px;
+    letter-spacing: 0.9px;
+  }
+
+  .early-careers-meta-line {
+    flex-basis: 11px;
+    width: 11px;
+  }
+
+  .early-careers-journey-panel h3 {
+    font-size: 24px;
+  }
+
+  .early-careers-testimonial-content {
+    padding: 25px 20px;
+  }
+
+  .early-careers-video-content {
+    padding: 18px 16px 20px;
+  }
+
+  .early-careers-final-content h2 {
+    font-size: 35px;
+  }
+}
+
+/* =========================
+   VERY SMALL DEVICES
+========================= */
+
+@media (max-width: 360px) {
+  .early-careers-hero-content {
+    width: calc(100% - 28px);
+  }
+
+  .early-careers-hero h1 {
+    font-size: 39px;
+  }
+
+  .early-careers-hero-description {
+    font-size: 12px;
+  }
+
+  .early-careers-hero-meta {
+    gap: 5px;
+    font-size: 6.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .early-careers-meta-line {
+    flex-basis: 10px;
+    width: 10px;
+  }
+
+  .early-careers-page h2 {
+    font-size: 30px;
+  }
+
+  .early-careers-video-slider {
+    grid-template-columns: 27px minmax(0, 1fr) 27px;
+    gap: 4px;
+  }
+
+  .early-careers-video-arrow {
+    width: 27px;
+    height: 27px;
+  }
+
+  .early-careers-video-arrow span {
+    font-size: 15px;
+  }
+
+  .early-careers-final-content h2 {
+    font-size: 32px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .early-careers-page *,
+  .early-careers-page *::before,
+  .early-careers-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .early-careers-page .early-careers-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+    TEXT SELECTION
+========================================================= */
+
+.early-careers-page ::selection {
+  background: #007bff;
+  color: #ffffff;
+}
+
+.early-careers-page ::-moz-selection {
+  background: #007bff;
+  color: #ffffff;
+}

@@ -1,0 +1,1833 @@
+/* =========================================================
+   LIFE AT ABC
+   ADITYA BIRLA CHEMICALS CAREERS
+========================================================= */
+
+.life-page {
+  --life-green: #049d90;
+  --life-green-dark: #037f75;
+  --life-green-deep: #02665f;
+  --life-green-soft: #e8f5f3;
+  --life-green-highlight: #55c8bd;
+  --life-orange: #ff8a2b;
+
+  /* Green decorative lines, matching Discover page */
+  --life-line: var(--life-green);
+
+  --life-black: #171719;
+  --life-dark: #202023;
+  --life-dark-soft: #29292d;
+  --life-white: #ffffff;
+  --life-paper: #f5f5f4;
+  --life-light: #eeeeec;
+  --life-text: #292929;
+  --life-text-soft: #595959;
+  --life-muted: #686868;
+  --life-border: #e5e5e5;
+  --life-border-dark: #d7d7d7;
+
+  --life-shadow-soft: 0 8px 28px rgba(20, 20, 20, 0.055);
+  --life-shadow-card: 0 16px 40px rgba(20, 20, 20, 0.09);
+  --life-shadow-hover: 0 22px 48px rgba(20, 20, 20, 0.13);
+
+  --life-radius: 9px;
+  --life-transition: 0.35s ease;
+  --life-container: min(1240px, calc(100% - 100px));
+  --life-section-space: 96px;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--life-white);
+  color: var(--life-text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Base styles */
+
+.life-page *,
+.life-page *::before,
+.life-page *::after {
+  box-sizing: border-box;
+}
+
+.life-page img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.life-page img:not([src]),
+.life-page img[src=""] {
+  visibility: hidden;
+}
+
+.life-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.life-page button {
+  font: inherit;
+}
+
+.life-page p,
+.life-page h1,
+.life-page h2,
+.life-page h3,
+.life-page blockquote {
+  margin-top: 0;
+}
+
+.life-page a:focus-visible,
+.life-page button:focus-visible {
+  outline: 3px solid var(--life-green);
+  outline-offset: 4px;
+}
+
+.life-container {
+  width: var(--life-container);
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.life-section {
+  position: relative;
+  padding: var(--life-section-space) 0;
+}
+
+.life-section + .life-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--life-container);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(4, 157, 144, 0.2),
+    transparent
+  );
+}
+
+/* Typography */
+
+.life-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+  color: var(--life-green) !important;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.life-eyebrow::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 2px;
+  background: var(--life-line);
+}
+
+.life-page h1,
+.life-page h2,
+.life-page h3 {
+  color: var(--life-black);
+  font-weight: 800;
+}
+
+.life-page h2 {
+  margin-bottom: 22px;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -1.6px;
+}
+
+.life-page h2 span,
+.life-page h3 span {
+  color: var(--life-green);
+}
+
+.life-page h3 {
+  font-size: clamp(23px, 2.3vw, 31px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+/* Body section main headings */
+
+.life-overview-heading h2,
+.life-values-heading h2,
+.life-joy-heading h2,
+.life-moments-heading h3,
+.life-people-note-content h3 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  text-wrap: balance;
+}
+
+.life-overview-heading h2 span,
+.life-values-heading h2 span,
+.life-joy-heading h2 span,
+.life-moments-heading h3 span,
+.life-people-note-content h3 span {
+  display: block;
+  margin-top: 4px;
+  color: var(--life-green);
+}
+
+/* Buttons */
+
+.life-primary-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 54px;
+  padding: 14px 27px;
+  border: 1px solid var(--life-green);
+  border-radius: var(--life-radius);
+  background: var(--life-green);
+  color: var(--life-white) !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.65px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    background var(--life-transition),
+    border-color var(--life-transition),
+    transform var(--life-transition),
+    box-shadow var(--life-transition);
+}
+
+.life-primary-button span {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform var(--life-transition);
+}
+
+.life-primary-button:hover {
+  transform: translateY(-3px);
+  border-color: var(--life-orange);
+  background: var(--life-orange);
+  box-shadow: 0 10px 25px rgba(255, 138, 43, 0.2);
+}
+
+.life-primary-button:hover span {
+  transform: translateX(3px);
+}
+
+.life-hero .life-primary-button:hover span {
+  transform: translateY(3px);
+}
+
+/* Hero */
+
+.life-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 460px;
+  padding: 100px max(50px, calc((100% - 1240px) / 2)) 110px;
+  overflow: hidden;
+  background-color: var(--life-dark);
+  background-image: url("../assets/images/life-at-abc/life-hero.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.life-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 20, 20, 0.91) 0%,
+    rgba(17, 20, 20, 0.81) 40%,
+    rgba(17, 20, 20, 0.54) 72%,
+    rgba(17, 20, 20, 0.3) 100%
+  );
+}
+
+.life-hero-overlay {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(2, 102, 95, 0.19), transparent 60%);
+  pointer-events: none;
+}
+
+.life-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 100%);
+  padding: 25px 0;
+}
+
+.life-hero .life-eyebrow {
+  margin-bottom: 20px;
+  color: var(--life-green) !important;
+}
+
+.life-hero h1 {
+  max-width: 850px;
+  margin-bottom: 22px;
+  color: var(--life-white);
+  font-size: clamp(42px, 4.2vw, 56px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.3);
+}
+
+.life-hero h1 span {
+  color: var(--life-green-highlight);
+}
+
+.life-hero-description {
+  max-width: 590px;
+  margin-bottom: 27px;
+  color: #dedddd !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+  opacity: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.life-hero .life-primary-button {
+  margin-bottom: 35px;
+}
+
+/* Hero bottom note - Matching Discover page */
+
+.life-hero-note {
+  position: absolute;
+  right: 5%;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Hide the extra line before PEOPLE */
+
+.life-hero-note-line {
+  display: none;
+}
+
+.life-hero-note-items {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.life-hero-note-items span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: 1.7px;
+  white-space: nowrap;
+}
+
+/* White horizontal separators between words */
+
+.life-hero-note-items span + span::before {
+  content: "";
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 1px;
+  margin-right: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Our World, Our Story */
+
+.life-overview-section {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.life-overview-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 85px;
+  align-items: start;
+}
+
+.life-overview-heading {
+  padding-top: 7px;
+}
+
+.life-overview-heading h2 {
+  max-width: 480px;
+  margin-bottom: 30px;
+}
+
+.life-overview-accent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 35px;
+}
+
+.life-overview-accent span {
+  display: block;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--life-green);
+}
+
+.life-overview-accent span:nth-child(1) {
+  width: 48px;
+}
+
+.life-overview-accent span:nth-child(2) {
+  width: 25px;
+  background: var(--life-green);
+}
+
+.life-overview-accent span:nth-child(3) {
+  width: 12px;
+  background: var(--life-green-highlight);
+}
+
+.life-overview-copy {
+  padding-top: 3px;
+}
+
+.life-overview-copy p {
+  margin-bottom: 17px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.life-overview-copy .life-overview-lead {
+  margin-bottom: 20px;
+  color: var(--life-black);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.life-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 9px;
+  color: var(--life-green) !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  transition: color var(--life-transition);
+}
+
+.life-text-link span {
+  display: inline-block;
+  color: var(--life-green);
+  font-size: 19px;
+  transition: transform var(--life-transition);
+}
+
+.life-text-link:hover {
+  color: var(--life-green-deep) !important;
+}
+
+.life-text-link:hover span {
+  transform: translateX(5px);
+}
+
+.life-overview-image {
+  position: relative;
+  min-height: 390px;
+  margin-top: 70px;
+  margin-right: 18px;
+  overflow: hidden;
+  border-radius: var(--life-radius);
+  background: #e9efed;
+  box-shadow: 15px 15px 0 var(--life-green-soft);
+}
+
+.life-overview-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.life-overview-image-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 27px 32px;
+  background: linear-gradient(
+    0deg,
+    rgba(20, 25, 25, 0.88),
+    rgba(20, 25, 25, 0.04)
+  );
+}
+
+.life-overview-image-caption span {
+  color: var(--life-green-highlight);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.life-overview-image-caption strong {
+  color: var(--life-white);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Values We Echo */
+
+.life-values-section {
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 95% 8%,
+      rgba(4, 157, 144, 0.075),
+      transparent 27%
+    ),
+    var(--life-paper);
+}
+
+.life-section-heading {
+  margin-bottom: 55px;
+}
+
+.life-values-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  gap: 75px;
+  align-items: end;
+}
+
+.life-values-heading h2 {
+  max-width: 620px;
+  margin-bottom: 0;
+}
+
+.life-values-heading > p {
+  max-width: 470px;
+  margin: 0 0 5px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.life-values-intro {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.life-values-intro-line {
+  flex: 0 0 35px;
+  width: 35px;
+  height: 2px;
+  background: var(--life-green);
+}
+
+.life-values-intro p {
+  margin: 0;
+  color: var(--life-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.life-values-grid {
+  width: 100%;
+  overflow: hidden;
+}
+
+.life-values-track {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.life-value-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 calc((100% - 48px) / 3);
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--life-border);
+  border-radius: var(--life-radius);
+  background: var(--life-white);
+  box-shadow: var(--life-shadow-soft);
+  transition:
+    transform var(--life-transition),
+    box-shadow var(--life-transition),
+    border-color var(--life-transition);
+}
+
+.life-value-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(4, 157, 144, 0.4);
+  box-shadow: var(--life-shadow-hover);
+}
+
+.life-value-image {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  background: #e9efed;
+}
+
+.life-value-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.life-value-card:hover .life-value-image img {
+  transform: scale(1.055);
+}
+
+.life-value-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(15, 20, 20, 0.83) 0%,
+    rgba(15, 20, 20, 0.15) 65%,
+    rgba(15, 20, 20, 0.05) 100%
+  );
+}
+
+.life-value-image-title {
+  position: absolute;
+  right: 25px;
+  bottom: 23px;
+  left: 25px;
+}
+
+.life-value-image-title > span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--life-green-highlight);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.life-value-image-title h3 {
+  margin: 0;
+  color: var(--life-white);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.life-value-content {
+  position: relative;
+  flex: 1;
+  padding: 25px 25px 29px;
+  border-top: 3px solid var(--life-green);
+}
+
+.life-value-content::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--life-green);
+}
+
+.life-value-label {
+  margin-bottom: 12px;
+  color: var(--life-green) !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.life-value-content > p:last-child {
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.life-values-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 34px;
+  padding-top: 23px;
+  border-top: 1px solid var(--life-border-dark);
+}
+
+.life-values-hint {
+  margin: 0;
+  color: var(--life-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.life-values-arrows {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.life-values-arrows button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--life-border-dark);
+  border-radius: 50%;
+  background: var(--life-white);
+  color: var(--life-black);
+  cursor: pointer;
+  transition:
+    background var(--life-transition),
+    color var(--life-transition),
+    border-color var(--life-transition),
+    transform var(--life-transition),
+    opacity var(--life-transition);
+}
+
+.life-values-arrows button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.life-values-arrows button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--life-green);
+  background: var(--life-green);
+  color: var(--life-white);
+}
+
+.life-values-arrows button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Everyday a Joy Day */
+
+.life-joy-section {
+  padding-top: 100px;
+  padding-bottom: 110px;
+}
+
+.life-joy-heading {
+  max-width: 850px;
+  margin-bottom: 55px;
+}
+
+.life-joy-heading h2 {
+  max-width: 850px;
+  margin-bottom: 19px;
+}
+
+.life-joy-heading > p:last-child {
+  max-width: 720px;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Featured culture section */
+
+.life-testimonial {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  min-height: 455px;
+  margin-bottom: 100px;
+  overflow: hidden;
+  border-radius: var(--life-radius);
+  background: var(--life-paper);
+}
+
+.life-testimonial-image {
+  position: relative;
+  min-height: 455px;
+  overflow: hidden;
+  background: #e9efed;
+}
+
+.life-testimonial-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(2, 102, 95, 0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.life-testimonial-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 455px;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.life-testimonial:hover .life-testimonial-image img {
+  transform: scale(1.035);
+}
+
+.life-testimonial-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px 58px;
+  border-left: 4px solid var(--life-green);
+}
+
+.life-testimonial-label {
+  margin-bottom: 17px;
+  color: var(--life-green) !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.life-testimonial-quote-mark {
+  display: block;
+  height: 54px;
+  color: var(--life-green);
+  font-family: Georgia, serif;
+  font-size: 82px;
+  line-height: 1;
+}
+
+.life-testimonial-content blockquote {
+  margin: 10px 0 30px;
+  color: var(--life-black);
+  font-size: clamp(17px, 1.65vw, 21px);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: -0.25px;
+}
+
+.life-testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid var(--life-border-dark);
+}
+
+.life-testimonial-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.life-testimonial-author-info strong {
+  color: var(--life-black);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.life-testimonial-author-info span {
+  color: var(--life-muted);
+  font-size: 11px;
+}
+
+.life-testimonial-author-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(4, 157, 144, 0.35);
+  border-radius: 50%;
+  color: var(--life-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* Life in Moments */
+
+.life-moments-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  gap: 65px;
+  align-items: end;
+  margin-bottom: 38px;
+}
+
+.life-moments-heading h3 {
+  max-width: 570px;
+  margin-bottom: 0;
+}
+
+.life-moments-heading > p {
+  max-width: 450px;
+  margin: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Experience gallery */
+
+.life-experiences-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 27px;
+}
+
+.life-experience-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--life-border);
+  border-radius: var(--life-radius);
+  background: var(--life-white);
+  box-shadow: var(--life-shadow-soft);
+  transition:
+    transform var(--life-transition),
+    box-shadow var(--life-transition),
+    border-color var(--life-transition);
+}
+
+.life-experience-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(4, 157, 144, 0.4);
+  box-shadow: var(--life-shadow-hover);
+}
+
+.life-experience-card-wide {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.life-experience-image {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  background: #e9efed;
+}
+
+.life-experience-card-wide .life-experience-image {
+  height: 100%;
+  min-height: 330px;
+}
+
+.life-experience-image img {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.life-experience-card:hover .life-experience-image img {
+  transform: scale(1.05);
+}
+
+.life-experience-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(15, 20, 20, 0.55), transparent 65%);
+  pointer-events: none;
+}
+
+.life-experience-image-tag {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  left: 20px;
+  display: inline-block;
+  max-width: calc(100% - 40px);
+  padding: 9px 13px;
+  border-radius: 3px;
+  background: rgba(2, 102, 95, 0.92);
+  color: var(--life-white);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.life-experience-content {
+  position: relative;
+  padding: 25px 27px 29px;
+  border-top: 3px solid var(--life-green);
+}
+
+.life-experience-content::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--life-green);
+}
+
+.life-experience-label {
+  margin-bottom: 9px;
+  color: var(--life-green) !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.life-experience-content h3 {
+  margin-bottom: 12px;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.life-experience-content > p:last-child {
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.life-experience-card-wide .life-experience-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  border-top: 0;
+  border-left: 3px solid var(--life-green);
+}
+
+.life-experience-card-wide .life-experience-content::before {
+  top: 0;
+  left: -3px;
+  width: 3px;
+  height: 55px;
+  background: var(--life-green);
+}
+
+.life-experience-card-wide .life-experience-content h3 {
+  font-size: 27px;
+}
+
+/* Our People, Our Culture */
+
+.life-people-note {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 55px;
+  align-items: center;
+  margin-top: 100px;
+  padding: 48px;
+  border-radius: var(--life-radius);
+  background: var(--life-green-soft);
+}
+
+.life-people-note-content {
+  position: relative;
+  padding-left: 22px;
+  border-left: 3px solid var(--life-green);
+}
+
+.life-people-note-content .life-eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--life-green) !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.life-people-note-content .life-eyebrow::before {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 3px;
+  background: var(--life-green);
+}
+
+.life-people-note-content h3 {
+  margin-bottom: 17px;
+}
+
+.life-people-note-content > p:last-child {
+  max-width: 470px;
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.life-people-photo {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: var(--life-radius);
+  background: #e9efed;
+  box-shadow: 12px 12px 0 rgba(4, 157, 144, 0.16);
+}
+
+.life-people-photo img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+/* Final careers section */
+
+.life-final-cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  padding: 90px 30px;
+  overflow: hidden;
+  background-color: var(--life-dark);
+  background-image: url("../assets/images/life-at-abc/life-career-cta.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-align: center;
+}
+
+.life-final-cta::before,
+.life-final-cta::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(85, 200, 189, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.life-final-cta::before {
+  top: -190px;
+  left: -110px;
+}
+
+.life-final-cta::after {
+  right: -130px;
+  bottom: -220px;
+  width: 470px;
+  height: 470px;
+}
+
+.life-final-overlay {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 20, 20, 0.88), rgba(15, 20, 20, 0.75)),
+    linear-gradient(135deg, rgba(2, 102, 95, 0.3), transparent 65%);
+}
+
+.life-final-content {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+}
+
+.life-final-content .life-eyebrow {
+  justify-content: center;
+  color: var(--life-green) !important;
+}
+
+.life-final-content .life-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 27px;
+  height: 2px;
+  background: var(--life-green);
+}
+
+.life-final-content h2 {
+  margin-bottom: 20px;
+  color: var(--life-white);
+  font-size: clamp(38px, 4.6vw, 59px);
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+}
+
+.life-final-content h2 span {
+  display: block;
+  color: var(--life-green-highlight);
+}
+
+.life-final-content > p:not(.life-eyebrow) {
+  max-width: 590px;
+  margin: 0 auto 30px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.life-final-content .life-primary-button {
+  min-width: 185px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .life-page {
+    --life-container: min(calc(100% - 64px), 1000px);
+    --life-section-space: 82px;
+  }
+
+  .life-hero {
+    min-height: 560px;
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .life-hero h1 {
+    max-width: 640px;
+    font-size: clamp(40px, 5vw, 52px);
+  }
+
+  /* Keep the same Discover alignment */
+  .life-hero-note {
+    right: 5%;
+  }
+
+  .life-overview-grid {
+    gap: 50px;
+  }
+
+  .life-overview-image img {
+    height: 410px;
+  }
+
+  .life-values-heading {
+    gap: 40px;
+  }
+
+  .life-value-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+
+  .life-value-image {
+    height: 250px;
+  }
+
+  .life-testimonial-content {
+    padding: 42px;
+  }
+
+  .life-experiences-grid {
+    gap: 22px;
+  }
+
+  .life-people-note {
+    gap: 35px;
+    padding: 35px;
+  }
+
+  .life-people-photo img {
+    height: 310px;
+  }
+
+  .life-overview-heading h2,
+  .life-values-heading h2,
+  .life-joy-heading h2,
+  .life-moments-heading h3,
+  .life-people-note-content h3 {
+    font-size: clamp(30px, 4vw, 38px);
+    line-height: 1.22;
+  }
+}
+
+/* Desktop hero heading */
+
+@media (min-width: 701px) {
+  .life-hero-content h1 {
+    max-width: 850px;
+    font-size: clamp(38px, 4.2vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1.4px;
+  }
+}
+
+/* Desktop body headings */
+
+@media (min-width: 1101px) {
+  .life-overview-heading h2,
+  .life-values-heading h2,
+  .life-joy-heading h2,
+  .life-moments-heading h3,
+  .life-people-note-content h3 {
+    max-width: 100%;
+    font-size: 44px;
+    line-height: 1.2;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .life-page {
+    --life-container: calc(100% - 40px);
+    --life-section-space: 68px;
+    font-size: 14px;
+  }
+
+  .life-section {
+    padding-top: var(--life-section-space);
+    padding-bottom: var(--life-section-space);
+  }
+
+  .life-eyebrow {
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .life-page h2 {
+    margin-bottom: 18px;
+    font-size: clamp(32px, 8vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+  }
+
+  .life-overview-heading h2,
+  .life-values-heading h2,
+  .life-joy-heading h2,
+  .life-moments-heading h3,
+  .life-people-note-content h3 {
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+  }
+
+  .life-overview-heading h2 span,
+  .life-values-heading h2 span,
+  .life-joy-heading h2 span,
+  .life-moments-heading h3 span,
+  .life-people-note-content h3 span {
+    margin-top: 5px;
+  }
+
+  /* Hero */
+
+  .life-hero {
+    min-height: 420px;
+    align-items: center;
+    padding: 65px 24px 75px;
+    background-position: 58% center;
+  }
+
+  .life-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(17, 20, 20, 0.93) 0%,
+      rgba(17, 20, 20, 0.83) 60%,
+      rgba(17, 20, 20, 0.66) 100%
+    );
+  }
+
+  .life-hero-content {
+    width: 100%;
+    padding: 15px 0;
+  }
+
+  .life-hero-content h1 {
+    margin-bottom: 19px;
+    font-size: clamp(30px, 7vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+  }
+
+  .life-hero-description {
+    max-width: 540px;
+    margin-bottom: 23px;
+    color: #dedddd !important;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .life-hero .life-primary-button {
+    margin-bottom: 28px;
+  }
+
+  /* Caption matches Discover mobile position and spacing */
+
+  .life-hero-note {
+    right: auto;
+    bottom: 20px;
+    left: 21px;
+  }
+
+  .life-hero-note-items {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+
+  .life-hero-note-items span {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+
+  .life-hero-note-items span + span::before {
+    flex-basis: 16px;
+    width: 16px;
+    margin-right: 7px;
+  }
+
+  .life-primary-button {
+    min-height: 51px;
+    padding: 13px 22px;
+    font-size: 11px;
+  }
+
+  /* Overview */
+
+  .life-overview-section {
+    padding-top: 70px;
+    padding-bottom: 75px;
+  }
+
+  .life-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .life-overview-heading h2 {
+    max-width: 540px;
+  }
+
+  .life-overview-accent {
+    margin-top: 23px;
+  }
+
+  .life-overview-copy .life-overview-lead {
+    font-size: 16px;
+  }
+
+  .life-overview-copy p {
+    font-size: 13px;
+  }
+
+  .life-overview-image {
+    min-height: 280px;
+    margin-top: 35px;
+    margin-right: 9px;
+    box-shadow: 9px 9px 0 var(--life-green-soft);
+  }
+
+  .life-overview-image img {
+    height: 320px;
+  }
+
+  .life-overview-image-caption {
+    padding: 20px;
+  }
+
+  .life-overview-image-caption strong {
+    font-size: 15px;
+  }
+
+  /* Values */
+
+  .life-values-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 38px;
+  }
+
+  .life-values-heading > p {
+    font-size: 13px;
+  }
+
+  .life-values-intro {
+    margin-bottom: 17px;
+  }
+
+  .life-values-track {
+    gap: 17px;
+  }
+
+  .life-value-card {
+    flex-basis: 100%;
+  }
+
+  .life-value-image {
+    height: 260px;
+  }
+
+  .life-value-image-title {
+    right: 21px;
+    bottom: 20px;
+    left: 21px;
+  }
+
+  .life-value-image-title h3 {
+    font-size: 27px;
+  }
+
+  .life-value-content {
+    padding: 22px;
+  }
+
+  .life-values-controls {
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 19px;
+  }
+
+  .life-values-hint {
+    max-width: 190px;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .life-values-arrows button {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Everyday a Joy Day */
+
+  .life-joy-section {
+    padding-top: 72px;
+    padding-bottom: 75px;
+  }
+
+  .life-joy-heading {
+    margin-bottom: 38px;
+  }
+
+  .life-joy-heading > p:last-child {
+    font-size: 13px;
+  }
+
+  /* Featured culture section */
+
+  .life-testimonial {
+    grid-template-columns: 1fr;
+    margin-bottom: 70px;
+  }
+
+  .life-testimonial-image {
+    min-height: 560px;
+    height: 560px;
+  }
+
+  .life-testimonial-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    object-fit: cover;
+  }
+
+  .life-testimonial-content {
+    padding: 32px 25px;
+    border-top: 0;
+    border-left: 3px solid var(--life-green);
+  }
+
+  .life-testimonial-content blockquote {
+    font-size: 17px;
+  }
+
+  .life-testimonial-quote-mark {
+    height: 44px;
+    font-size: 70px;
+  }
+
+  /* Life in Moments */
+
+  .life-moments-heading {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 28px;
+  }
+
+  /* Experience gallery */
+
+  .life-experiences-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .life-experience-image {
+    height: 245px;
+  }
+
+  .life-experience-content {
+    padding: 22px;
+  }
+
+  .life-experience-content h3 {
+    font-size: 21px;
+  }
+
+  .life-experience-card-wide {
+    display: flex;
+    grid-column: auto;
+    flex-direction: column;
+  }
+
+  .life-experience-card-wide .life-experience-image {
+    min-height: 245px;
+    height: 245px;
+  }
+
+  .life-experience-card-wide .life-experience-content {
+    padding: 25px 22px;
+    border-top: 3px solid var(--life-green);
+    border-left: 0;
+  }
+
+  .life-experience-card-wide .life-experience-content::before {
+    top: -3px;
+    left: 0;
+    width: 48px;
+    height: 3px;
+  }
+
+  .life-experience-card-wide .life-experience-content h3 {
+    font-size: 23px;
+  }
+
+  /* Our People, Our Culture */
+
+  .life-people-note {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    margin-top: 70px;
+    padding: 27px 22px;
+  }
+
+  .life-people-note-content {
+    padding-left: 17px;
+  }
+
+  .life-people-note-content .life-eyebrow {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  .life-people-photo {
+    min-height: 240px;
+    margin-right: 8px;
+    box-shadow: 8px 8px 0 rgba(4, 157, 144, 0.16);
+  }
+
+  .life-people-photo img {
+    height: 260px;
+  }
+
+  /* Final CTA */
+
+  .life-final-cta {
+    min-height: 450px;
+    padding: 70px 23px;
+  }
+
+  .life-final-content h2 {
+    font-size: clamp(28px, 6.5vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -0.7px;
+  }
+
+  .life-final-content > p:not(.life-eyebrow) {
+    font-size: 13px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 420px) {
+  .life-page {
+    --life-container: calc(100% - 32px);
+  }
+
+  .life-hero {
+    min-height: 420px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .life-hero h1 {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  /* Compact caption spacing like Discover small mobile */
+
+  .life-hero-note {
+    left: 20px;
+  }
+
+  .life-hero-note-items {
+    gap: 6px;
+  }
+
+  .life-hero-note-items span {
+    font-size: 7px;
+  }
+
+  .life-hero-note-items span + span::before {
+    flex-basis: 11px;
+    width: 11px;
+    margin-right: 6px;
+  }
+
+  .life-hero-description {
+    font-size: 12px;
+  }
+
+  .life-overview-image img {
+    height: 280px;
+  }
+
+  .life-value-image {
+    height: 225px;
+  }
+
+  .life-value-content {
+    padding: 20px;
+  }
+
+  .life-values-controls {
+    gap: 12px;
+  }
+
+  .life-values-hint {
+    max-width: 150px;
+    font-size: 8px;
+  }
+
+  .life-values-arrows {
+    gap: 6px;
+  }
+
+  .life-values-arrows button {
+    width: 39px;
+    height: 39px;
+  }
+
+  .life-testimonial-content {
+    padding: 27px 20px;
+  }
+
+  .life-experience-image,
+  .life-experience-card-wide .life-experience-image {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .life-people-note {
+    padding: 23px 17px;
+  }
+
+  .life-final-cta {
+    min-height: 430px;
+  }
+}
+
+/* Text selection */
+
+.life-page ::selection {
+  background: var(--life-green);
+  color: var(--life-white);
+}
+
+.life-page ::-moz-selection {
+  background: var(--life-green);
+  color: var(--life-white);
+}
+
+/* Scroll reveal */
+
+.life-page .life-reveal,
+.life-page .reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.life-page .life-reveal.is-visible,
+.life-page .reveal.is-visible,
+.life-page .life-reveal.visible,
+.life-page .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .life-page *,
+  .life-page *::before,
+  .life-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .life-page .life-reveal,
+  .life-page .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+    TEXT SELECTION
+========================================================= */
+.life-page ::selection {
+  background: #007bff;
+  color: #ffffff;
+}
+
+.life-page ::-moz-selection {
+  background: #007bff;
+  color: #ffffff;
+}
